@@ -9,7 +9,7 @@ class ApiService {
   // Contoh: static const String baseUrl = 'http://192.168.1.5/flutter_api';
   // JANGAN gunakan localhost / 127.0.0.1 di emulator Android
   // ============================================
-  static const String baseUrl = 'http://192.168.1.9/flutter_api';
+  static const String baseUrl = 'http://10.200.2.16/flutter_api';
 
   static Future<Map<String, dynamic>> register(
       String username, String password) async {

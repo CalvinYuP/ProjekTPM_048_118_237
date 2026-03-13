@@ -119,7 +119,12 @@ class _PyramidScreenState extends State<PyramidScreen> {
           const TextInputType.numberWithOptions(decimal: true),
       inputFormatters: [
         FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-        LengthLimitingTextInputFormatter(17),
+        // Batasi hanya digit (0-9) maksimal 15, titik desimal tidak dihitung
+        TextInputFormatter.withFunction((oldValue, newValue) {
+          final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+          if (digits.length > 15) return oldValue;
+          return newValue;
+        }),
       ],
       textInputAction: textInputAction,
       onSubmitted: onSubmitted != null ? (_) => onSubmitted() : null,
@@ -208,7 +213,7 @@ class _PyramidScreenState extends State<PyramidScreen> {
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: const Color(0xFFAEC5DD)),
                 ),
-                child:const Row(
+                child: const Row(
                   children: [
                     Icon(Icons.info_outline_rounded,
                         size: 16, color: Color(0xFF6B8FAE)),
@@ -457,7 +462,7 @@ class _PyramidScreenState extends State<PyramidScreen> {
               style:
                   const TextStyle(fontSize: 12, color: AppColors.textMuted)),
           Text(value,
-              style:const TextStyle(
+              style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                   color: AppColors.textDark)),

@@ -86,7 +86,7 @@ class GroupDataScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     const Text(
-                      'Kelompok Praktikum',
+                      'Kelompok Asix',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,

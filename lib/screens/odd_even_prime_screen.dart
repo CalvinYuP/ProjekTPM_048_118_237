@@ -172,7 +172,13 @@ class _OddEvenPrimeScreenState extends State<OddEvenPrimeScreen> {
                     const TextInputType.numberWithOptions(signed: true),
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp(r'^-?\d*')),
-                  LengthLimitingTextInputFormatter(16),
+                  // Batasi hanya digit (0-9) maksimal 15, tanda minus tidak dihitung
+                  TextInputFormatter.withFunction((oldValue, newValue) {
+                    final digits =
+                        newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+                    if (digits.length > 15) return oldValue;
+                    return newValue;
+                  }),
                 ],
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _check(),

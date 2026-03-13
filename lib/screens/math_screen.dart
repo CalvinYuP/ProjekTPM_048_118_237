@@ -95,7 +95,12 @@ class _MathScreenState extends State<MathScreen> {
           const TextInputType.numberWithOptions(decimal: true, signed: true),
       inputFormatters: [
         FilteringTextInputFormatter.allow(RegExp(r'^-?\d*\.?\d*')),
-        LengthLimitingTextInputFormatter(17),
+        // Batasi hanya digit (0-9) maksimal 15, tanda minus & titik tidak dihitung
+        TextInputFormatter.withFunction((oldValue, newValue) {
+          final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+          if (digits.length > 15) return oldValue;
+          return newValue;
+        }),
       ],
       decoration: InputDecoration(
         labelText: label,
@@ -180,7 +185,7 @@ class _MathScreenState extends State<MathScreen> {
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: AppColors.primaryLight),
                 ),
-                child:const Row(
+                child: const Row(
                   children: [
                     Icon(Icons.info_outline_rounded,
                         size: 16, color: AppColors.primary),
